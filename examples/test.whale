@@ -1,0 +1,73 @@
+struct Point {
+  x: int;
+  y: int;
+}
+
+fn square(n: int) -> int {
+  return n * n;
+}
+
+fn inc(p: int*) -> void {
+  *p = *p + 1;
+}
+
+fn fib(n: int) -> int {
+  if (n < 2) {
+    return n;
+  }
+  return fib(n - 1) + fib(n - 2);
+}
+
+fn main() -> int {
+  // 1) 结构体
+  var p: Point = Point { 3, 4 };
+  print(p.x);
+  print(p.y);
+  print(p.x * p.x + p.y * p.y);
+
+  // 2) 函数 + 常量表达式
+  print(square(5));
+  print(2 * 3 + 4 * 5);
+
+  // 3) 指针
+  var v: int = 100;
+  inc(&v);
+  inc(&v);
+  print(v);
+
+  // 4) 数组 + while 循环求和
+  var a: int[5] = [1, 2, 3, 4, 5];
+  var total: int = 0;
+  var i: int = 0;
+  while (i < 5) {
+    total = total + a[i];
+    i = i + 1;
+  }
+  print(total);
+
+  // 5) for 循环 + break/continue
+  var sum: int = 0;
+  for (var j: int = 0; j < 10; j = j + 1) {
+    if (j == 3) { continue; }
+    if (j == 7) { break; }
+    sum = sum + j;
+  }
+  print(sum);
+
+  // 6) 递归
+  print(fib(10));
+
+  // 7) 短路求值
+  var zero: int = 0;
+  if (zero != 0 && a[4] > 0) {
+    print("unreachable");
+  } else {
+    print("short-circuit ok");
+  }
+
+  // 8) 字符串拼接
+  var name: string = "whale";
+  print("hello, " + name + "!");
+
+  return 0;
+}

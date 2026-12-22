@@ -1,0 +1,33 @@
+struct Point {
+  x: int;
+  y: int;
+}
+
+fn square(n: int) -> int {
+  return n * n;
+}
+
+fn inc(p: int*) -> void {
+  *p = *p + 1;
+}
+
+fn main() -> int {
+  var p: Point = Point { 3, 4 };
+  print(p.x);
+  print(p.y);
+
+  var c: int = 2 * 3 + 4 * 5;
+  print(c);
+
+  print(square(5));
+
+  var v: int = 100;
+  inc(&v);
+  inc(&v);
+  print(v);
+
+  var name: string = "whale";
+  print("hello, " + name + "!");
+
+  return 0;
+}

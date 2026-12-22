@@ -1,0 +1,39 @@
+// Whale 综合演示：乱序函数、递归、数组、结构体、指针、中文、浮点
+fn fib(n: int) -> int {
+    if (n < 2) { return n; }
+    return fib(n - 1) + fib(n - 2);
+}
+
+struct Point {
+    x: int;
+    y: int;
+}
+
+fn dist_sq(p: Point) -> int {
+    return p.x * p.x + p.y * p.y;
+}
+
+fn main() -> int {
+    print("你好，这是鲸语编译器！");
+    var sum: int = 0;
+    for (var i: int = 0; i < 10; i = i + 1) {
+        sum = sum + fib(i);
+    }
+    print(sum);
+    var arr: int[5] = [10, 20, 30, 40, 50];
+    var total: int = 0;
+    for (var j: int = 0; j < 5; j = j + 1) {
+        total = total + arr[j];
+    }
+    print(total);
+    var p: Point = Point{3, 4};
+    print(dist_sq(p));
+    var v: int = 100;
+    var q: int* = &v;
+    *q = *q + 23;
+    print(v);
+    var f: float = 2.5;
+    print(f * 4.0);
+    print(-7 % 3);
+    return 0;
+}

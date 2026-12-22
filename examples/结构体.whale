@@ -1,0 +1,26 @@
+struct Point {
+    x: int;
+    y: int;
+}
+
+fn make_point(a: int, b: int) -> Point {
+    return Point{a, b};
+}
+
+fn add(p1: Point, p2: Point) -> Point {
+    return Point{p1.x + p2.x, p1.y + p2.y};
+}
+
+fn main() -> int {
+    var a: Point = make_point(1, 2);
+    var b: Point = make_point(10, 20);
+    var c: Point = add(a, b);
+    print(c.x);
+    print(c.y);
+    var d: Point = c;   // 结构体值拷贝
+    d.x = 999;
+    print(c.x);         // c 不应被影响
+    print(d.x);
+    print(make_point(7, 8).y);
+    return 0;
+}

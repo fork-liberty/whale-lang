@@ -1,0 +1,14 @@
+fn add(a: int, b: int) -> int {
+  return a + b;
+}
+
+fn main() -> int {
+  print("hello whale");
+  print(add(3, 4));
+
+  var i: int = 0;
+  for (i = 0; i < 5; i = i + 1) {
+    print(i);
+  }
+  return 0;
+}
