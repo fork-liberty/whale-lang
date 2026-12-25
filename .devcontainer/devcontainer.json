@@ -1,11 +1,10 @@
 {
   "name": "whale-lang",
   "image": "mcr.microsoft.com/devcontainers/universal:2",
-  "postStartCommand": "bash /workspaces/whale-lang/.devcontainer/start.sh",
+  "postStartCommand": "bash -lc 'cd /workspaces/whale-lang/.cloud-apps/chat 2>/dev/null && { pgrep -f chat_server.py >/dev/null || { setsid nohup python3 -u chat_server.py >> chat.log 2>&1 & } ; } ; true'",
   "portsAttributes": {
     "8421": { "label": "chat", "visibility": "public" },
     "8420": { "label": "tower", "visibility": "public" },
-    "8000": { "label": "alarm", "visibility": "public" },
-    "11434": { "label": "ollama", "visibility": "public" }
+    "8000": { "label": "alarm", "visibility": "public" }
   }
 }
